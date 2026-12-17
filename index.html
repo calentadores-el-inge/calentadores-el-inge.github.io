@@ -44,7 +44,7 @@ footer{background:var(--morado);color:#fff;text-align:center;padding:26px 16px}
 @media(max-width:720px){.hero,.split{grid-template-columns:1fr}.hero img{aspect-ratio:4/3}}
 </style></head><body>
 <div id="ojito" title="Visitas totales">👁 <span id="visitas">…</span></div>
-<div class="muestra">PÁGINA DE MUESTRA · Precios de muestra, cotiza el precio real por WhatsApp</div>
+<div class="muestra">PRECIOS REALES · Instalación gratis en calentadores solares</div>
 <header><div class="wrap hero">
 <div><span class="badge">⭐ 20 años de experiencia nos respaldan</span>
 <h1>Calentadores y <span class="y">Paneles Solares</span> “EL INGE”</h1>
@@ -62,7 +62,7 @@ footer{background:var(--morado);color:#fff;text-align:center;padding:26px 16px}
 <div class="ben"><b>✅ 100% garantizados</b><p>Equipos completos y garantizados, con respaldo en 4 sucursales.</p></div>
 </div></div></section>
 <section style="background:#f3efff"><div class="wrap"><h2>Catálogo</h2>
-<p class="sub">Agrega con el botón + y manda tu cotización por WhatsApp. <b>Precios de muestra.</b></p>
+<p class="sub">Agrega con el botón + y manda tu cotización por WhatsApp. <b>Precios reales · instalación gratis en calentadores.</b></p>
 <div class="grid" id="catalogo"></div></div></section>
 <section><div class="wrap split">
 <img src="img/instalacion-real.jpg" alt="Calentador solar instalado por EL INGE">
@@ -94,19 +94,19 @@ footer{background:var(--morado);color:#fff;text-align:center;padding:26px 16px}
 <script>
 const WA="5212311134419";
 const PRODUCTOS=[
-{id:1,n:"Calentador solar 10 tubos · 130 L",d:"Ideal para 3 personas. Tanque de acero inoxidable, instalación incluida.",p:6990,img:"img/producto-compacto.webp"},
-{id:2,n:"Calentador solar 12 tubos · 150 L",d:"Para 4 personas. Agua caliente todo el día, equipo completo.",p:7990,img:"img/instalacion-real.jpg"},
-{id:3,n:"Calentador solar 15 tubos · 180 L",d:"Para 5 personas. Tubos de vacío de alta eficiencia.",p:9490,img:"img/producto-grande.webp"},
-{id:4,n:"Calentador solar 20 tubos · 240 L",d:"Para 6 a 7 personas. Máximo ahorro en gas.",p:11990,img:"img/hero.webp"},
-{id:5,n:"Calentador solar 24 tubos · 300 L",d:"Para familias grandes o negocio. Instalación incluida.",p:14490,img:"img/instalacion.webp"},
-{id:6,n:"Paneles solares (proyecto)",d:"Sistema de paneles para bajar tu recibo de luz. Cotización según tu consumo.",p:0,img:"img/el-inge.webp"}
+{id:1,n:"Calentador solar 10 tubos",d:"Ideal para 3 personas. Instalación gratis.",p:4200,img:"img/90878_19_hwwa.jpg"},
+{id:2,n:"Calentador solar 12 tubos",d:"Para 4 personas. Instalación gratis.",p:5200,img:"img/90879_22_2ui0.jpg"},
+{id:3,n:"Calentador solar 15 tubos",d:"Para 5 personas. Instalación gratis.",p:6300,img:"img/90880_21_k060.jpg"},
+{id:4,n:"Calentador solar 18 tubos",d:"Para 6 personas. Instalación gratis.",p:6900,img:"img/90881_20_d84g.jpg"},
+{id:5,n:"Calentador solar 20 tubos",d:"Para 7 personas. Instalación gratis.",p:7400,img:"img/90882_24_qsqj.jpg"},{id:6,n:"Calentador solar 24 tubos",d:"Para 9 personas. Instalación gratis.",p:9500,img:"img/90884_23_tufj.jpg"},
+{id:7,n:"Tinaco 1200 L tricapa beige",d:"Tinaco tricapa de 1200 litros, color beige.",p:2050,img:"img/90883_25_1xm8.jpg"},{id:8,n:"Tinaco 1200 L tricapa negro",d:"Tinaco tricapa de 1200 litros, color negro.",p:1950,img:"img/90883_25_1xm8.jpg"},{id:9,n:"Tinaco 1200 L tricapa gris",d:"Tinaco tricapa de 1200 litros, color gris.",p:1850,img:"img/90883_25_1xm8.jpg"},{id:10,n:"Paneles solares (proyecto)",d:"Sistema de paneles para bajar tu recibo de luz. Cotización según tu consumo.",p:0,img:"img/el-inge.webp"}
 ];
 const cart={};
 const fmt=n=>"$"+n.toLocaleString("es-MX");
 const cat=document.getElementById("catalogo");
 PRODUCTOS.forEach(pr=>{
  const d=document.createElement("div");d.className="card";
- d.innerHTML=`<img src="${pr.img}" alt="${pr.n}"><div class="c"><h3>${pr.n}</h3><p>${pr.d}</p><div class="precio">${pr.p?fmt(pr.p):"A cotizar"} <small>${pr.p?"precio de muestra":""}</small></div><div class="qty"><button data-menos="${pr.id}">−</button><b id="q-${pr.id}">0</b><button data-mas="${pr.id}">+</button></div></div>`;
+ d.innerHTML=`<img src="${pr.img}" alt="${pr.n}"><div class="c"><h3>${pr.n}</h3><p>${pr.d}</p><div class="precio">${pr.p?fmt(pr.p):"A cotizar"} <small>${pr.p?"precio real":""}</small></div><div class="qty"><button data-menos="${pr.id}">−</button><b id="q-${pr.id}">0</b><button data-mas="${pr.id}">+</button></div></div>`;
  cat.appendChild(d);
 });
 function render(){
@@ -114,7 +114,7 @@ function render(){
  PRODUCTOS.forEach(pr=>{const q=cart[pr.id]||0;document.getElementById("q-"+pr.id).textContent=q;
   if(q){conteo+=q;total+=q*pr.p;html+=`<div class="linea"><span>${q} × ${pr.n}</span><b>${pr.p?fmt(q*pr.p):"A cotizar"}</b></div>`}});
  document.getElementById("lineas").innerHTML=html||'<p style="color:#777">Todavía no agregas equipos. Usa el botón + del catálogo.</p>';
- document.getElementById("total").textContent=conteo?("Total de muestra: "+fmt(total)):"";
+ document.getElementById("total").textContent=conteo?("Total: "+fmt(total)):"";
  document.getElementById("conteo").textContent=conteo;
 }
 cat.addEventListener("click",e=>{
@@ -130,7 +130,7 @@ document.getElementById("enviar").onclick=()=>{
  let total=0;const lineas=items.map(p=>{total+=cart[p.id]*p.p;return `• ${cart[p.id]} × ${p.n} — ${p.p?fmt(cart[p.id]*p.p):"a cotizar"}`});
  const nombre=document.getElementById("nombre").value.trim();
  const loc=document.getElementById("localidad").value;
- const msg=`Hola EL INGE, quiero cotizar:\n${lineas.join("\n")}\nTotal de muestra: ${fmt(total)}\nLocalidad: ${loc}${nombre?"\nNombre: "+nombre:""}`;
+ const msg=`Hola EL INGE, quiero cotizar:\n${lineas.join("\n")}\nTotal: ${fmt(total)}\nLocalidad: ${loc}${nombre?"\nNombre: "+nombre:""}`;
  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");
 };
 render();
